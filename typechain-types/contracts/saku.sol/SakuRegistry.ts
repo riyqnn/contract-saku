@@ -26,72 +26,397 @@ import type {
 export interface SakuRegistryInterface extends Interface {
   getFunction(
     nameOrSignature:
+      | "AMPLOP_EXPIRY"
+      | "REGISTRATION_BONUS"
+      | "WITHDRAW_FEE_BPS"
+      | "amplopClaimedAmounts"
+      | "amplopCreators"
+      | "amplopExists"
+      | "amplopExpiry"
+      | "amplopTotalAmounts"
+      | "batchTransfer"
+      | "claimAmplop"
+      | "createAmplop"
+      | "depositETH"
+      | "emergencyWithdraw"
       | "getAccount"
-      | "idrxToken"
+      | "getAmplopRemaining"
+      | "getContractETHBalance"
       | "isRegistered"
-      | "login"
+      | "owner"
       | "phoneToAccount"
+      | "refundAmplop"
       | "register"
-      | "transferIDRX"
-      | "updateRegistration"
+      | "registrationTime"
+      | "renounceOwnership"
+      | "transferOwnership"
+      | "transferUSDC"
+      | "transferUSDCDirect"
+      | "usdcToken"
+      | "withdraw"
+      | "withdrawETH"
   ): FunctionFragment;
 
   getEvent(
-    nameOrSignatureOrTopic: "Registered" | "Transferred" | "UpdatedRegistration"
+    nameOrSignatureOrTopic:
+      | "AmplopClaimed"
+      | "AmplopCreated"
+      | "AmplopRefunded"
+      | "OwnershipTransferred"
+      | "Registered"
+      | "RegistrationBonusSent"
+      | "ToppedUp"
+      | "Transferred"
+      | "Withdrawn"
   ): EventFragment;
 
+  encodeFunctionData(
+    functionFragment: "AMPLOP_EXPIRY",
+    values?: undefined
+  ): string;
+  encodeFunctionData(
+    functionFragment: "REGISTRATION_BONUS",
+    values?: undefined
+  ): string;
+  encodeFunctionData(
+    functionFragment: "WITHDRAW_FEE_BPS",
+    values?: undefined
+  ): string;
+  encodeFunctionData(
+    functionFragment: "amplopClaimedAmounts",
+    values: [BytesLike]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "amplopCreators",
+    values: [BytesLike]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "amplopExists",
+    values: [BytesLike]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "amplopExpiry",
+    values: [BytesLike]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "amplopTotalAmounts",
+    values: [BytesLike]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "batchTransfer",
+    values: [BytesLike[], BigNumberish[]]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "claimAmplop",
+    values: [BytesLike, BigNumberish]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "createAmplop",
+    values: [BytesLike, BigNumberish, BigNumberish]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "depositETH",
+    values?: undefined
+  ): string;
+  encodeFunctionData(
+    functionFragment: "emergencyWithdraw",
+    values: [BigNumberish]
+  ): string;
   encodeFunctionData(
     functionFragment: "getAccount",
     values: [BytesLike]
   ): string;
-  encodeFunctionData(functionFragment: "idrxToken", values?: undefined): string;
+  encodeFunctionData(
+    functionFragment: "getAmplopRemaining",
+    values: [BytesLike]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "getContractETHBalance",
+    values?: undefined
+  ): string;
   encodeFunctionData(
     functionFragment: "isRegistered",
     values: [BytesLike]
   ): string;
-  encodeFunctionData(functionFragment: "login", values: [BytesLike]): string;
+  encodeFunctionData(functionFragment: "owner", values?: undefined): string;
   encodeFunctionData(
     functionFragment: "phoneToAccount",
     values: [BytesLike]
   ): string;
-  encodeFunctionData(functionFragment: "register", values: [BytesLike]): string;
   encodeFunctionData(
-    functionFragment: "transferIDRX",
+    functionFragment: "refundAmplop",
+    values: [BytesLike]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "register",
+    values: [BytesLike, AddressLike]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "registrationTime",
+    values: [BytesLike]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "renounceOwnership",
+    values?: undefined
+  ): string;
+  encodeFunctionData(
+    functionFragment: "transferOwnership",
+    values: [AddressLike]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "transferUSDC",
     values: [BytesLike, BigNumberish]
   ): string;
   encodeFunctionData(
-    functionFragment: "updateRegistration",
-    values: [BytesLike, AddressLike]
+    functionFragment: "transferUSDCDirect",
+    values: [AddressLike, BigNumberish]
+  ): string;
+  encodeFunctionData(functionFragment: "usdcToken", values?: undefined): string;
+  encodeFunctionData(
+    functionFragment: "withdraw",
+    values: [AddressLike, BigNumberish]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "withdrawETH",
+    values: [BigNumberish]
   ): string;
 
+  decodeFunctionResult(
+    functionFragment: "AMPLOP_EXPIRY",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "REGISTRATION_BONUS",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "WITHDRAW_FEE_BPS",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "amplopClaimedAmounts",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "amplopCreators",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "amplopExists",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "amplopExpiry",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "amplopTotalAmounts",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "batchTransfer",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "claimAmplop",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "createAmplop",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(functionFragment: "depositETH", data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: "emergencyWithdraw",
+    data: BytesLike
+  ): Result;
   decodeFunctionResult(functionFragment: "getAccount", data: BytesLike): Result;
-  decodeFunctionResult(functionFragment: "idrxToken", data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: "getAmplopRemaining",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "getContractETHBalance",
+    data: BytesLike
+  ): Result;
   decodeFunctionResult(
     functionFragment: "isRegistered",
     data: BytesLike
   ): Result;
-  decodeFunctionResult(functionFragment: "login", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: "owner", data: BytesLike): Result;
   decodeFunctionResult(
     functionFragment: "phoneToAccount",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "refundAmplop",
     data: BytesLike
   ): Result;
   decodeFunctionResult(functionFragment: "register", data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "transferIDRX",
+    functionFragment: "registrationTime",
     data: BytesLike
   ): Result;
   decodeFunctionResult(
-    functionFragment: "updateRegistration",
+    functionFragment: "renounceOwnership",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "transferOwnership",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "transferUSDC",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "transferUSDCDirect",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(functionFragment: "usdcToken", data: BytesLike): Result;
+  decodeFunctionResult(functionFragment: "withdraw", data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: "withdrawETH",
     data: BytesLike
   ): Result;
 }
 
+export namespace AmplopClaimedEvent {
+  export type InputTuple = [
+    amplopId: BytesLike,
+    claimer: AddressLike,
+    amount: BigNumberish
+  ];
+  export type OutputTuple = [amplopId: string, claimer: string, amount: bigint];
+  export interface OutputObject {
+    amplopId: string;
+    claimer: string;
+    amount: bigint;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
+export namespace AmplopCreatedEvent {
+  export type InputTuple = [
+    amplopId: BytesLike,
+    creator: AddressLike,
+    totalAmount: BigNumberish,
+    maxWinners: BigNumberish,
+    expiry: BigNumberish
+  ];
+  export type OutputTuple = [
+    amplopId: string,
+    creator: string,
+    totalAmount: bigint,
+    maxWinners: bigint,
+    expiry: bigint
+  ];
+  export interface OutputObject {
+    amplopId: string;
+    creator: string;
+    totalAmount: bigint;
+    maxWinners: bigint;
+    expiry: bigint;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
+export namespace AmplopRefundedEvent {
+  export type InputTuple = [
+    amplopId: BytesLike,
+    creator: AddressLike,
+    remainingAmount: BigNumberish
+  ];
+  export type OutputTuple = [
+    amplopId: string,
+    creator: string,
+    remainingAmount: bigint
+  ];
+  export interface OutputObject {
+    amplopId: string;
+    creator: string;
+    remainingAmount: bigint;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
+export namespace OwnershipTransferredEvent {
+  export type InputTuple = [previousOwner: AddressLike, newOwner: AddressLike];
+  export type OutputTuple = [previousOwner: string, newOwner: string];
+  export interface OutputObject {
+    previousOwner: string;
+    newOwner: string;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
 export namespace RegisteredEvent {
-  export type InputTuple = [phoneHash: BytesLike, account: AddressLike];
-  export type OutputTuple = [phoneHash: string, account: string];
+  export type InputTuple = [
+    phoneHash: BytesLike,
+    account: AddressLike,
+    timestamp: BigNumberish
+  ];
+  export type OutputTuple = [
+    phoneHash: string,
+    account: string,
+    timestamp: bigint
+  ];
   export interface OutputObject {
     phoneHash: string;
     account: string;
+    timestamp: bigint;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
+export namespace RegistrationBonusSentEvent {
+  export type InputTuple = [
+    phoneHash: BytesLike,
+    recipient: AddressLike,
+    amount: BigNumberish
+  ];
+  export type OutputTuple = [
+    phoneHash: string,
+    recipient: string,
+    amount: bigint
+  ];
+  export interface OutputObject {
+    phoneHash: string;
+    recipient: string;
+    amount: bigint;
+  }
+  export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
+  export type Filter = TypedDeferredTopicFilter<Event>;
+  export type Log = TypedEventLog<Event>;
+  export type LogDescription = TypedLogDescription<Event>;
+}
+
+export namespace ToppedUpEvent {
+  export type InputTuple = [
+    phoneHash: BytesLike,
+    wallet: AddressLike,
+    amount: BigNumberish
+  ];
+  export type OutputTuple = [phoneHash: string, wallet: string, amount: bigint];
+  export interface OutputObject {
+    phoneHash: string;
+    wallet: string;
+    amount: bigint;
   }
   export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
   export type Filter = TypedDeferredTopicFilter<Event>;
@@ -103,16 +428,19 @@ export namespace TransferredEvent {
   export type InputTuple = [
     receiverHash: BytesLike,
     sender: AddressLike,
+    receiver: AddressLike,
     amount: BigNumberish
   ];
   export type OutputTuple = [
     receiverHash: string,
     sender: string,
+    receiver: string,
     amount: bigint
   ];
   export interface OutputObject {
     receiverHash: string;
     sender: string;
+    receiver: string;
     amount: bigint;
   }
   export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
@@ -121,21 +449,24 @@ export namespace TransferredEvent {
   export type LogDescription = TypedLogDescription<Event>;
 }
 
-export namespace UpdatedRegistrationEvent {
+export namespace WithdrawnEvent {
   export type InputTuple = [
     phoneHash: BytesLike,
-    oldAccount: AddressLike,
-    newAccount: AddressLike
+    wallet: AddressLike,
+    amount: BigNumberish,
+    fee: BigNumberish
   ];
   export type OutputTuple = [
     phoneHash: string,
-    oldAccount: string,
-    newAccount: string
+    wallet: string,
+    amount: bigint,
+    fee: bigint
   ];
   export interface OutputObject {
     phoneHash: string;
-    oldAccount: string;
-    newAccount: string;
+    wallet: string;
+    amount: bigint;
+    fee: bigint;
   }
   export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>;
   export type Filter = TypedDeferredTopicFilter<Event>;
@@ -186,26 +517,112 @@ export interface SakuRegistry extends BaseContract {
     event?: TCEvent
   ): Promise<this>;
 
+  AMPLOP_EXPIRY: TypedContractMethod<[], [bigint], "view">;
+
+  REGISTRATION_BONUS: TypedContractMethod<[], [bigint], "view">;
+
+  WITHDRAW_FEE_BPS: TypedContractMethod<[], [bigint], "view">;
+
+  amplopClaimedAmounts: TypedContractMethod<
+    [arg0: BytesLike],
+    [bigint],
+    "view"
+  >;
+
+  amplopCreators: TypedContractMethod<[arg0: BytesLike], [string], "view">;
+
+  amplopExists: TypedContractMethod<[arg0: BytesLike], [boolean], "view">;
+
+  amplopExpiry: TypedContractMethod<[arg0: BytesLike], [bigint], "view">;
+
+  amplopTotalAmounts: TypedContractMethod<[arg0: BytesLike], [bigint], "view">;
+
+  batchTransfer: TypedContractMethod<
+    [receiverHashes: BytesLike[], amounts: BigNumberish[]],
+    [void],
+    "nonpayable"
+  >;
+
+  claimAmplop: TypedContractMethod<
+    [amplopId: BytesLike, amount: BigNumberish],
+    [void],
+    "nonpayable"
+  >;
+
+  createAmplop: TypedContractMethod<
+    [amplopId: BytesLike, maxWinners: BigNumberish, totalAmount: BigNumberish],
+    [void],
+    "nonpayable"
+  >;
+
+  depositETH: TypedContractMethod<[], [void], "payable">;
+
+  emergencyWithdraw: TypedContractMethod<
+    [amount: BigNumberish],
+    [void],
+    "nonpayable"
+  >;
+
   getAccount: TypedContractMethod<[phoneHash: BytesLike], [string], "view">;
 
-  idrxToken: TypedContractMethod<[], [string], "view">;
+  getAmplopRemaining: TypedContractMethod<
+    [amplopId: BytesLike],
+    [bigint],
+    "view"
+  >;
+
+  getContractETHBalance: TypedContractMethod<[], [bigint], "view">;
 
   isRegistered: TypedContractMethod<[phoneHash: BytesLike], [boolean], "view">;
 
-  login: TypedContractMethod<[phoneHash: BytesLike], [string], "view">;
+  owner: TypedContractMethod<[], [string], "view">;
 
   phoneToAccount: TypedContractMethod<[arg0: BytesLike], [string], "view">;
 
-  register: TypedContractMethod<[phoneHash: BytesLike], [void], "nonpayable">;
+  refundAmplop: TypedContractMethod<
+    [amplopId: BytesLike],
+    [void],
+    "nonpayable"
+  >;
 
-  transferIDRX: TypedContractMethod<
+  register: TypedContractMethod<
+    [phoneHash: BytesLike, walletAddress: AddressLike],
+    [void],
+    "nonpayable"
+  >;
+
+  registrationTime: TypedContractMethod<[arg0: BytesLike], [bigint], "view">;
+
+  renounceOwnership: TypedContractMethod<[], [void], "nonpayable">;
+
+  transferOwnership: TypedContractMethod<
+    [newOwner: AddressLike],
+    [void],
+    "nonpayable"
+  >;
+
+  transferUSDC: TypedContractMethod<
     [receiverHash: BytesLike, amount: BigNumberish],
     [void],
     "nonpayable"
   >;
 
-  updateRegistration: TypedContractMethod<
-    [phoneHash: BytesLike, newAccount: AddressLike],
+  transferUSDCDirect: TypedContractMethod<
+    [receiver: AddressLike, amount: BigNumberish],
+    [void],
+    "nonpayable"
+  >;
+
+  usdcToken: TypedContractMethod<[], [string], "view">;
+
+  withdraw: TypedContractMethod<
+    [toAddress: AddressLike, amount: BigNumberish],
+    [void],
+    "nonpayable"
+  >;
+
+  withdrawETH: TypedContractMethod<
+    [amount: BigNumberish],
     [void],
     "nonpayable"
   >;
@@ -215,44 +632,169 @@ export interface SakuRegistry extends BaseContract {
   ): T;
 
   getFunction(
+    nameOrSignature: "AMPLOP_EXPIRY"
+  ): TypedContractMethod<[], [bigint], "view">;
+  getFunction(
+    nameOrSignature: "REGISTRATION_BONUS"
+  ): TypedContractMethod<[], [bigint], "view">;
+  getFunction(
+    nameOrSignature: "WITHDRAW_FEE_BPS"
+  ): TypedContractMethod<[], [bigint], "view">;
+  getFunction(
+    nameOrSignature: "amplopClaimedAmounts"
+  ): TypedContractMethod<[arg0: BytesLike], [bigint], "view">;
+  getFunction(
+    nameOrSignature: "amplopCreators"
+  ): TypedContractMethod<[arg0: BytesLike], [string], "view">;
+  getFunction(
+    nameOrSignature: "amplopExists"
+  ): TypedContractMethod<[arg0: BytesLike], [boolean], "view">;
+  getFunction(
+    nameOrSignature: "amplopExpiry"
+  ): TypedContractMethod<[arg0: BytesLike], [bigint], "view">;
+  getFunction(
+    nameOrSignature: "amplopTotalAmounts"
+  ): TypedContractMethod<[arg0: BytesLike], [bigint], "view">;
+  getFunction(
+    nameOrSignature: "batchTransfer"
+  ): TypedContractMethod<
+    [receiverHashes: BytesLike[], amounts: BigNumberish[]],
+    [void],
+    "nonpayable"
+  >;
+  getFunction(
+    nameOrSignature: "claimAmplop"
+  ): TypedContractMethod<
+    [amplopId: BytesLike, amount: BigNumberish],
+    [void],
+    "nonpayable"
+  >;
+  getFunction(
+    nameOrSignature: "createAmplop"
+  ): TypedContractMethod<
+    [amplopId: BytesLike, maxWinners: BigNumberish, totalAmount: BigNumberish],
+    [void],
+    "nonpayable"
+  >;
+  getFunction(
+    nameOrSignature: "depositETH"
+  ): TypedContractMethod<[], [void], "payable">;
+  getFunction(
+    nameOrSignature: "emergencyWithdraw"
+  ): TypedContractMethod<[amount: BigNumberish], [void], "nonpayable">;
+  getFunction(
     nameOrSignature: "getAccount"
   ): TypedContractMethod<[phoneHash: BytesLike], [string], "view">;
   getFunction(
-    nameOrSignature: "idrxToken"
-  ): TypedContractMethod<[], [string], "view">;
+    nameOrSignature: "getAmplopRemaining"
+  ): TypedContractMethod<[amplopId: BytesLike], [bigint], "view">;
+  getFunction(
+    nameOrSignature: "getContractETHBalance"
+  ): TypedContractMethod<[], [bigint], "view">;
   getFunction(
     nameOrSignature: "isRegistered"
   ): TypedContractMethod<[phoneHash: BytesLike], [boolean], "view">;
   getFunction(
-    nameOrSignature: "login"
-  ): TypedContractMethod<[phoneHash: BytesLike], [string], "view">;
+    nameOrSignature: "owner"
+  ): TypedContractMethod<[], [string], "view">;
   getFunction(
     nameOrSignature: "phoneToAccount"
   ): TypedContractMethod<[arg0: BytesLike], [string], "view">;
   getFunction(
-    nameOrSignature: "register"
-  ): TypedContractMethod<[phoneHash: BytesLike], [void], "nonpayable">;
+    nameOrSignature: "refundAmplop"
+  ): TypedContractMethod<[amplopId: BytesLike], [void], "nonpayable">;
   getFunction(
-    nameOrSignature: "transferIDRX"
+    nameOrSignature: "register"
+  ): TypedContractMethod<
+    [phoneHash: BytesLike, walletAddress: AddressLike],
+    [void],
+    "nonpayable"
+  >;
+  getFunction(
+    nameOrSignature: "registrationTime"
+  ): TypedContractMethod<[arg0: BytesLike], [bigint], "view">;
+  getFunction(
+    nameOrSignature: "renounceOwnership"
+  ): TypedContractMethod<[], [void], "nonpayable">;
+  getFunction(
+    nameOrSignature: "transferOwnership"
+  ): TypedContractMethod<[newOwner: AddressLike], [void], "nonpayable">;
+  getFunction(
+    nameOrSignature: "transferUSDC"
   ): TypedContractMethod<
     [receiverHash: BytesLike, amount: BigNumberish],
     [void],
     "nonpayable"
   >;
   getFunction(
-    nameOrSignature: "updateRegistration"
+    nameOrSignature: "transferUSDCDirect"
   ): TypedContractMethod<
-    [phoneHash: BytesLike, newAccount: AddressLike],
+    [receiver: AddressLike, amount: BigNumberish],
     [void],
     "nonpayable"
   >;
+  getFunction(
+    nameOrSignature: "usdcToken"
+  ): TypedContractMethod<[], [string], "view">;
+  getFunction(
+    nameOrSignature: "withdraw"
+  ): TypedContractMethod<
+    [toAddress: AddressLike, amount: BigNumberish],
+    [void],
+    "nonpayable"
+  >;
+  getFunction(
+    nameOrSignature: "withdrawETH"
+  ): TypedContractMethod<[amount: BigNumberish], [void], "nonpayable">;
 
+  getEvent(
+    key: "AmplopClaimed"
+  ): TypedContractEvent<
+    AmplopClaimedEvent.InputTuple,
+    AmplopClaimedEvent.OutputTuple,
+    AmplopClaimedEvent.OutputObject
+  >;
+  getEvent(
+    key: "AmplopCreated"
+  ): TypedContractEvent<
+    AmplopCreatedEvent.InputTuple,
+    AmplopCreatedEvent.OutputTuple,
+    AmplopCreatedEvent.OutputObject
+  >;
+  getEvent(
+    key: "AmplopRefunded"
+  ): TypedContractEvent<
+    AmplopRefundedEvent.InputTuple,
+    AmplopRefundedEvent.OutputTuple,
+    AmplopRefundedEvent.OutputObject
+  >;
+  getEvent(
+    key: "OwnershipTransferred"
+  ): TypedContractEvent<
+    OwnershipTransferredEvent.InputTuple,
+    OwnershipTransferredEvent.OutputTuple,
+    OwnershipTransferredEvent.OutputObject
+  >;
   getEvent(
     key: "Registered"
   ): TypedContractEvent<
     RegisteredEvent.InputTuple,
     RegisteredEvent.OutputTuple,
     RegisteredEvent.OutputObject
+  >;
+  getEvent(
+    key: "RegistrationBonusSent"
+  ): TypedContractEvent<
+    RegistrationBonusSentEvent.InputTuple,
+    RegistrationBonusSentEvent.OutputTuple,
+    RegistrationBonusSentEvent.OutputObject
+  >;
+  getEvent(
+    key: "ToppedUp"
+  ): TypedContractEvent<
+    ToppedUpEvent.InputTuple,
+    ToppedUpEvent.OutputTuple,
+    ToppedUpEvent.OutputObject
   >;
   getEvent(
     key: "Transferred"
@@ -262,15 +804,59 @@ export interface SakuRegistry extends BaseContract {
     TransferredEvent.OutputObject
   >;
   getEvent(
-    key: "UpdatedRegistration"
+    key: "Withdrawn"
   ): TypedContractEvent<
-    UpdatedRegistrationEvent.InputTuple,
-    UpdatedRegistrationEvent.OutputTuple,
-    UpdatedRegistrationEvent.OutputObject
+    WithdrawnEvent.InputTuple,
+    WithdrawnEvent.OutputTuple,
+    WithdrawnEvent.OutputObject
   >;
 
   filters: {
-    "Registered(bytes32,address)": TypedContractEvent<
+    "AmplopClaimed(bytes32,address,uint256)": TypedContractEvent<
+      AmplopClaimedEvent.InputTuple,
+      AmplopClaimedEvent.OutputTuple,
+      AmplopClaimedEvent.OutputObject
+    >;
+    AmplopClaimed: TypedContractEvent<
+      AmplopClaimedEvent.InputTuple,
+      AmplopClaimedEvent.OutputTuple,
+      AmplopClaimedEvent.OutputObject
+    >;
+
+    "AmplopCreated(bytes32,address,uint256,uint256,uint256)": TypedContractEvent<
+      AmplopCreatedEvent.InputTuple,
+      AmplopCreatedEvent.OutputTuple,
+      AmplopCreatedEvent.OutputObject
+    >;
+    AmplopCreated: TypedContractEvent<
+      AmplopCreatedEvent.InputTuple,
+      AmplopCreatedEvent.OutputTuple,
+      AmplopCreatedEvent.OutputObject
+    >;
+
+    "AmplopRefunded(bytes32,address,uint256)": TypedContractEvent<
+      AmplopRefundedEvent.InputTuple,
+      AmplopRefundedEvent.OutputTuple,
+      AmplopRefundedEvent.OutputObject
+    >;
+    AmplopRefunded: TypedContractEvent<
+      AmplopRefundedEvent.InputTuple,
+      AmplopRefundedEvent.OutputTuple,
+      AmplopRefundedEvent.OutputObject
+    >;
+
+    "OwnershipTransferred(address,address)": TypedContractEvent<
+      OwnershipTransferredEvent.InputTuple,
+      OwnershipTransferredEvent.OutputTuple,
+      OwnershipTransferredEvent.OutputObject
+    >;
+    OwnershipTransferred: TypedContractEvent<
+      OwnershipTransferredEvent.InputTuple,
+      OwnershipTransferredEvent.OutputTuple,
+      OwnershipTransferredEvent.OutputObject
+    >;
+
+    "Registered(bytes32,address,uint256)": TypedContractEvent<
       RegisteredEvent.InputTuple,
       RegisteredEvent.OutputTuple,
       RegisteredEvent.OutputObject
@@ -281,7 +867,29 @@ export interface SakuRegistry extends BaseContract {
       RegisteredEvent.OutputObject
     >;
 
-    "Transferred(bytes32,address,uint256)": TypedContractEvent<
+    "RegistrationBonusSent(bytes32,address,uint256)": TypedContractEvent<
+      RegistrationBonusSentEvent.InputTuple,
+      RegistrationBonusSentEvent.OutputTuple,
+      RegistrationBonusSentEvent.OutputObject
+    >;
+    RegistrationBonusSent: TypedContractEvent<
+      RegistrationBonusSentEvent.InputTuple,
+      RegistrationBonusSentEvent.OutputTuple,
+      RegistrationBonusSentEvent.OutputObject
+    >;
+
+    "ToppedUp(bytes32,address,uint256)": TypedContractEvent<
+      ToppedUpEvent.InputTuple,
+      ToppedUpEvent.OutputTuple,
+      ToppedUpEvent.OutputObject
+    >;
+    ToppedUp: TypedContractEvent<
+      ToppedUpEvent.InputTuple,
+      ToppedUpEvent.OutputTuple,
+      ToppedUpEvent.OutputObject
+    >;
+
+    "Transferred(bytes32,address,address,uint256)": TypedContractEvent<
       TransferredEvent.InputTuple,
       TransferredEvent.OutputTuple,
       TransferredEvent.OutputObject
@@ -292,15 +900,15 @@ export interface SakuRegistry extends BaseContract {
       TransferredEvent.OutputObject
     >;
 
-    "UpdatedRegistration(bytes32,address,address)": TypedContractEvent<
-      UpdatedRegistrationEvent.InputTuple,
-      UpdatedRegistrationEvent.OutputTuple,
-      UpdatedRegistrationEvent.OutputObject
+    "Withdrawn(bytes32,address,uint256,uint256)": TypedContractEvent<
+      WithdrawnEvent.InputTuple,
+      WithdrawnEvent.OutputTuple,
+      WithdrawnEvent.OutputObject
     >;
-    UpdatedRegistration: TypedContractEvent<
-      UpdatedRegistrationEvent.InputTuple,
-      UpdatedRegistrationEvent.OutputTuple,
-      UpdatedRegistrationEvent.OutputObject
+    Withdrawn: TypedContractEvent<
+      WithdrawnEvent.InputTuple,
+      WithdrawnEvent.OutputTuple,
+      WithdrawnEvent.OutputObject
     >;
   };
 }
