@@ -10,8 +10,8 @@ import { ethers } from "hardhat";
  * - Auto-compound rewards
  */
 async function main() {
-  // USDC on Arbitrum Sepolia testnet
-  const USDC_ADDRESS = "0x4aA676740f4b28925Dc9b11cD4642b2AEa57c424";
+  // USDC on BSC Testnet
+  const USDC_ADDRESS = "0x5e63e94cD4Ecf6Ecbaa8A2735D90205872b84842";
 
   // Reward configuration: 0.000001 USDC per second (6 decimals)
   // This equals ~0.0864 USDC per day
@@ -19,7 +19,7 @@ async function main() {
   const REWARD_DURATION = 30 * 24 * 60 * 60; // 30 days
 
   console.log("Starting deployment for USDCStaking...");
-  console.log(`Network: Arbitrum Sepolia Testnet`);
+  console.log(`Network: BSC Testnet`);
   console.log(`USDC Token: ${USDC_ADDRESS}`);
 
   const [deployer] = await ethers.getSigners();
@@ -80,7 +80,7 @@ async function main() {
   console.log(`   await staking.addRewardPool(${exampleReward}, ${exampleDuration})`);
 
   console.log("\n🎉 Deployment completed!");
-  console.log(`🔗 View on Arbiscan: https://sepolia.arbiscan.io/address/${stakingAddress}`);
+  console.log(`🔗 View on BSCScan: https://testnet.bscscan.com/address/${stakingAddress}`);
 
   console.log("\n📝 Saved for verification:");
   console.log(`Contract: ${stakingAddress}`);

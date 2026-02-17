@@ -894,49 +894,6 @@
         "StorageSlot"
       ]
     },
-    "/home/riyan/Downloads/Projects/SC-Saku/contracts/arbitrumStaking.sol": {
-      "lastModificationDate": 1770795023904,
-      "contentHash": "99a43f875a96dd307117aa1819c0b662",
-      "sourceName": "contracts/arbitrumStaking.sol",
-      "solcConfig": {
-        "version": "0.8.20",
-        "settings": {
-          "optimizer": {
-            "enabled": true,
-            "runs": 200
-          },
-          "viaIR": true,
-          "evmVersion": "paris",
-          "outputSelection": {
-            "*": {
-              "*": [
-                "abi",
-                "evm.bytecode",
-                "evm.deployedBytecode",
-                "evm.methodIdentifiers",
-                "metadata"
-              ],
-              "": [
-                "ast"
-              ]
-            }
-          }
-        }
-      },
-      "imports": [
-        "@openzeppelin/contracts/token/ERC20/IERC20.sol",
-        "@openzeppelin/contracts/token/ERC20/ERC20.sol",
-        "@openzeppelin/contracts/token/ERC20/extensions/ERC20Permit.sol",
-        "@openzeppelin/contracts/access/Ownable.sol",
-        "@openzeppelin/contracts/utils/ReentrancyGuard.sol"
-      ],
-      "versionPragmas": [
-        "^0.8.20"
-      ],
-      "artifacts": [
-        "ArbitrumStaking"
-      ]
-    },
     "/home/riyan/Downloads/Projects/SC-Saku/node_modules/@openzeppelin/contracts/access/Ownable.sol": {
       "lastModificationDate": 1768039123291,
       "contentHash": "d3c790edc9ccf808a17c5a6cd13614fd",

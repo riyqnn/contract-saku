@@ -16,8 +16,8 @@ import { ethers } from "hardhat";
  * - Registration bonus
  */
 async function main() {
-  // Mock USDC on Arbitrum Sepolia testnet
-  const USDC_ADDRESS = "0x4aA676740f4b28925Dc9b11cD4642b2AEa57c424";
+  // Mock USDC on BSC Testnet
+  const USDC_ADDRESS = "0x5e63e94cD4Ecf6Ecbaa8A2735D90205872b84842";
 
   console.log("Starting deployment for Simplified SakuRegistry...");
   console.log(`Using USDC Token at address: ${USDC_ADDRESS}`);
@@ -53,12 +53,12 @@ async function main() {
   console.log(`   • Phone Hash Registration`);
   console.log(`   • USDC Transfers (single & batch)`);
   console.log(`   • Simplified Amplop (lock, claim, refund)`);
-  console.log(`   • Registration Bonus: 0.001 ETH`);
+  console.log(`   • Registration Bonus: 0.001 BNB`);
   console.log(`   • Withdraw Fee: 1%`);
   console.log(`   • Amplop Expiry: 1 day`);
 
-  // 5. Fund contract with ETH for registration bonus
-  const fundingAmount = ethers.parseEther("0.01"); // Enough for ~10 registrations
+  // 5. Fund contract with BNB for registration bonus
+  const fundingAmount = ethers.parseEther("0.005"); // Enough for ~5 registrations
   console.log(`\n💰 Funding contract with ${ethers.formatEther(fundingAmount)} ETH...`);
 
   const tx = await deployer.sendTransaction({
@@ -72,7 +72,7 @@ async function main() {
 
   // Check balance
   const balance = await ethers.provider.getBalance(registryAddress);
-  console.log(`💵 Contract ETH Balance: ${ethers.formatEther(balance)} ETH`);
+  console.log(`💵 Contract BNB Balance: ${ethers.formatEther(balance)} BNB`);
 
   // 6. Environment variables for frontend
   console.log("\n📋 Add to your .env file:");
@@ -111,7 +111,7 @@ async function main() {
   console.log("      - Creator can reclaim after expiry");
 
   console.log("\n🎉 Deployment completed!");
-  console.log(`\n🔗 View on Arbiscan: https://sepolia.arbiscan.io/address/${registryAddress}`);
+  console.log(`\n🔗 View on BSCScan: https://testnet.bscscan.com/address/${registryAddress}`);
 }
 
 main().catch((error) => {

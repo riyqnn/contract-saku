@@ -16,9 +16,9 @@ const config: HardhatUserConfig = {
   },
   networks: {
     hardhat: {},
-    arbitrumSepolia: {
-      url: process.env.ARBITRUM_SEPOLIA_RPC_URL || "https://sepolia-rollup.arbitrum.io/rpc",
-      chainId: 421614,
+    bscTestnet: {
+      url: process.env.BSC_TESTNET_RPC_URL || "https://data-seed-prebsc-1-s1.binance.org:8545/",
+      chainId: 97,
       accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
     },
     arbitrum: {
@@ -28,20 +28,19 @@ const config: HardhatUserConfig = {
     },
   },
   etherscan: {
-  apiKey: process.env.ARBISCAN_API_KEY || "",
-
-  customChains: [
-    {
-      network: "arbitrumSepolia",
-      chainId: 421614,
-      urls: {
-        apiURL: "https://api-sepolia.arbiscan.io/api",
-        browserURL: "https://sepolia.arbiscan.io"
+    apiKey: process.env.BSCSCAN_API_KEY || "",
+    customChains: [
+      {
+        network: "bscTestnet",
+        chainId: 97,
+        urls: {
+          apiURL: "https://api-testnet.bscscan.com/api",
+          browserURL: "https://testnet.bscscan.com"
+        }
       }
-    }
-  ]
-},
-sourcify: {
+    ]
+  },
+  sourcify: {
   enabled: true
 }
 
